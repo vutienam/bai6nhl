@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 6 - CRUD Todos với DummyJSON</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>QUẢN LÝ CÔNG VIỆC (CRUD - https://dummyjson.com/todos)</h1>
+
+<!-- Form thêm / sửa todo -->
+<div class="form-box">
+  <h3 id="formTitle">Thêm công việc mới</h3>
+  <input type="hidden" id="todoId">
+  <div class="frow">
+    <label>Nội dung công việc:</label>
+    <input type="text" id="todoText" placeholder="Nhập nội dung công việc...">
+  </div>
+  <div class="frow">
+    <label>Trạng thái:</label>
+    <select id="todoDone">
+      <option value="false">Chưa hoàn thành</option>
+      <option value="true">Đã hoàn thành</option>
+    </select>
+  </div>
+  <div class="frow">
+    <button id="btnSave" onclick="luuTodo()">Thêm mới (CREATE)</button>
+    <button class="btn-gray" onclick="huyForm()">Hủy</button>
+  </div>
+</div>
+
+<p id="thongbao" class="msg"></p>
+
+<!-- Bảng danh sách todos -->
+<table id="tblTodos">
+  <thead>
+    <tr>
+      <th>ID</th><th>Công việc</th><th>Trạng thái</th><th>Hành động</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script src="script.js"></script>
+</body>
+</html>

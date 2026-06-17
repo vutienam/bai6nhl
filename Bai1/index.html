@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng ký thành viên - Nhà sách</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ===== Thanh menu trên cùng ===== -->
+    <header class="topbar">
+      <nav class="menu">
+        <a href="#">TRANG CHỦ</a>
+        <a href="#">GIỚI THIỆU</a>
+        <a href="#">LIÊN HỆ</a>
+      </nav>
+      <div class="search">
+        <input type="text" placeholder="Hãy nhập tên sách cần tìm ..." />
+        <button>Tìm sách</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- ===== Cột trái ===== -->
+      <aside class="left">
+        <div class="box">
+          <h3>SÁCH THEO CHỦ ĐỀ</h3>
+          <ul>
+            <li><a href="#">Ngoại ngữ</a></li>
+            <li><a href="#">Công nghệ thông tin</a></li>
+            <li><a href="#">Luật</a></li>
+            <li><a href="#">Văn học</a></li>
+            <li><a href="#">Khoa học kỹ thuật</a></li>
+            <li><a href="#">Nông nghiệp</a></li>
+            <li><a href="#">Lịch sử, địa lý</a></li>
+            <li><a href="#">Kinh tế</a></li>
+            <li><a href="#">Nghệ thuật sống</a></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>SÁCH THEO NHÀ XUẤT BẢN</h3>
+          <ul>
+            <li><a href="#">Nhà xuất bản Trẻ</a></li>
+            <li><a href="#">NXB Thống kê</a></li>
+            <li><a href="#">Kim Đồng</a></li>
+            <li><a href="#">Đại học quốc gia</a></li>
+            <li><a href="#">Văn hóa nghệ thuật</a></li>
+            <li><a href="#">Văn hóa</a></li>
+            <li><a href="#">Lao động - Xã hội</a></li>
+            <li><a href="#">Khoa Học &amp; Kỹ Thuật</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- ===== Cột giữa: form đăng ký ===== -->
+      <main class="center">
+        <h2 class="form-title">ĐĂNG KÝ THÀNH VIÊN</h2>
+
+        <form id="frmDangKy" onsubmit="return kiemTra();">
+          <fieldset>
+            <legend>Thông tin cá nhân</legend>
+
+            <div class="row">
+              <label for="hoten">Họ và tên:</label>
+              <input type="text" id="hoten" name="hoten" />
+            </div>
+
+            <div class="row">
+              <label>Ngày sinh:</label>
+              <select id="ngay"></select>
+              <select id="thang"></select>
+              <input type="text" id="nam" placeholder="Năm" class="nam" />
+            </div>
+
+            <div class="row">
+              <label>Giới tính:</label>
+              <label class="radio"
+                ><input type="radio" name="gioitinh" value="Nam" checked />
+                Nam</label
+              >
+              <label class="radio"
+                ><input type="radio" name="gioitinh" value="Nữ" /> Nữ</label
+              >
+            </div>
+
+            <div class="row">
+              <label for="diachi">Địa chỉ:</label>
+              <textarea id="diachi" rows="3"></textarea>
+            </div>
+
+            <div class="row">
+              <label for="dienthoai">Điện thoại:</label>
+              <input type="text" id="dienthoai" />
+            </div>
+
+            <div class="row">
+              <label for="email">Email:</label>
+              <input type="text" id="email" />
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Thông tin đăng nhập</legend>
+
+            <div class="row">
+              <label for="tendangnhap">Tên đăng nhập:</label>
+              <input type="text" id="tendangnhap" />
+            </div>
+
+            <div class="row">
+              <label for="matkhau">Mật khẩu:</label>
+              <input type="password" id="matkhau" />
+            </div>
+
+            <div class="row">
+              <label for="nhaplai">Nhập lại mật khẩu:</label>
+              <input type="password" id="nhaplai" />
+            </div>
+          </fieldset>
+
+          <div class="buttons">
+            <button type="submit" class="btn">Đăng ký</button>
+            <button type="reset" class="btn btn-gray">Hủy</button>
+          </div>
+        </form>
+      </main>
+
+      <!-- ===== Cột phải ===== -->
+      <aside class="right">
+        <div class="box">
+          <h3>SÁCH BÁN NHIỀU</h3>
+          <ul class="books">
+            <li>
+              <img src="img1/1.jpg" alt="Sách 1" />
+              Thủ Thuật Lập Trình Visual Basic 6
+            </li>
+            <li>
+              <img src="img1/2.jpg" alt="Sách 2" />
+              Hướng Dẫn Tự Học Photoshop CS
+            </li>
+            <li>
+              <img src="img1/3.jpg" alt="Sách 3" />
+              Căn Bản Về Photoshop CS - Tinh Chỉnh Và Xử Lý Màu
+            </li>
+            <li>
+              <img src="img1/4.jpg" alt="Sách 4" />
+              Tin học Cơ bản
+            </li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>LIÊN KẾT WEBSITE</h3>
+          <select class="full">
+            <option>---- Chọn trang liên kết ----</option>
+            <option>Google</option>
+            <option>HIU</option>
+          </select>
+        </div>
+        <div class="box">
+          <h3>THỐNG KÊ TRUY CẬP</h3>
+          <p class="stat">Tổng truy cập: 160</p>
+          <p class="stat online">Đang online: 3</p>
+        </div>
+      </aside>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

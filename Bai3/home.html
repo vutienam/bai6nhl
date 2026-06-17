@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - Quản lý hành chính</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="banner">
+      <img src="images/logoit.png" alt="Logo" class="logo" />
+      <div class="banner-text">
+        <div class="bomon">BỘ MÔN CÔNG NGHỆ THÔNG TIN</div>
+        <div class="qlhc">QUẢN LÝ HÀNH CHÍNH</div>
+      </div>
+      <img src="images/logo.png" alt="Badge" class="badge" />
+    </header>
+
+    <nav class="mainmenu">
+      <span>&#127968;</span>
+      <a href="home.html">Trang chủ</a>
+      <a href="#">Phòng ban</a>
+      <a href="#">Chức vụ</a>
+      <a href="#">Nhân viên</a>
+      <a href="#">Ngày phép</a>
+      <a href="#">Phiếu nghỉ</a>
+      <a href="login.html">Thoát</a>
+    </nav>
+
+    <div class="home-layout">
+      <!-- Menu dọc bên trái -->
+      <aside class="sidebar">
+        <div class="sb-item active">Admin</div>
+        <div class="sb-item">So ngay nghi phep</div>
+        <div class="sb-item">Tao phieu nghi</div>
+        <div class="sb-item">Phieu nghi da duyet</div>
+        <div class="sb-item">Phieu nghi moi</div>
+      </aside>
+
+      <main class="home-main">
+        <div class="home-links">
+          <a href="#">&#8862; Phiếu đang chờ duyệt</a>
+          <!-- Link chuyển sang trang tạo phiếu nghỉ -->
+          <a href="taophieunghi.html">&#8862; Tạo mới phiếu nghỉ</a>
+        </div>
+
+        <div class="gallery">
+          <img src="images/img1.png" alt="flower 1" />
+          <img src="images/img2.png" alt="flower 2" />
+          <img src="images//img3.png" alt="flower 3" />
+          <img src="images//img4.png" alt="flower 4" />
+        </div>
+
+        <div class="pagination">
+          <a href="#">Previous</a><a href="#" class="current">1</a
+          ><a href="#">2</a><a href="#">3</a><a href="#">Next</a>
+        </div>
+
+        <p><a href="#" style="color: #1a73e8">&#9745; Phiếu đã duyệt</a></p>
+
+        <!-- Bảng "Phiếu đã duyệt" - dữ liệu được nạp từ JSON bằng JavaScript -->
+        <table class="data" id="tblDaDuyet">
+          <thead>
+            <tr>
+              <th>Mã phiếu</th>
+              <th>Ngày nghỉ</th>
+              <th>Ngày duyệt</th>
+              <th>Người duyệt</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </main>
+    </div>
+
+    <footer class="footer">Copyright @2022</footer>
+
+    <script>
+      // ===== Yêu cầu: dữ liệu bảng "Phiếu đã duyệt" phải ở dạng JSON =====
+      var phieuDaDuyet = [
+        {
+          maPhieu: "01234",
+          ngayNghi: "2021-01-02",
+          ngayDuyet: "2021-01-01",
+          nguoiDuyet: "Nguyen Van An",
+        },
+        {
+          maPhieu: "01232",
+          ngayNghi: "2020-01-02",
+          ngayDuyet: "2020-01-01",
+          nguoiDuyet: "Nguyen Van An",
+        },
+        {
+          maPhieu: "01231",
+          ngayNghi: "2020-03-02",
+          ngayDuyet: "2020-03-01",
+          nguoiDuyet: "Nguyen Van An",
+        },
+      ];
+
+      // Duyệt mảng JSON và sinh các dòng <tr> cho bảng
+      var tbody = document.querySelector("#tblDaDuyet tbody");
+      phieuDaDuyet.forEach(function (p) {
+        var tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td>" +
+          p.maPhieu +
+          "</td><td>" +
+          p.ngayNghi +
+          "</td><td>" +
+          p.ngayDuyet +
+          "</td><td>" +
+          p.nguoiDuyet +
+          "</td>";
+        tbody.appendChild(tr);
+      });
+    </script>
+  </body>
+</html>

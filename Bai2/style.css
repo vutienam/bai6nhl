@@ -1,0 +1,166 @@
+/* ===== Bài 2: RWD - Mobile First =====
+   Viết style cho màn hình nhỏ trước, sau đó dùng
+   @media (min-width: ...) để mở rộng cho iPad và desktop. */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background: #e9e7e1; /* nền giấy xám nhạt */
+  color: #333;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ----- Header ----- */
+.header {
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.logo {
+  width: 70px;
+  height: 70px;
+  border: 1px solid #999;
+  background: #fff;
+  padding: 4px;
+}
+
+/* Mobile (iPhone SE dọc): menu xếp dọc, không có HOME */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+.nav a:first-child,
+.sep {
+  display: none;
+} /* ẩn HOME và dấu | trên mobile */
+
+/* ----- Nội dung ----- */
+.content {
+  padding: 0 15px 30px;
+}
+.page-title {
+  font-size: 26px;
+  letter-spacing: 2px;
+  margin: 10px 0 20px;
+}
+
+/* Grid sản phẩm: mobile = 1 cột */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+}
+
+.card {
+  background: #fff;
+  border-top: 6px solid #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  position: relative;
+  /* viền răng cưa phía trên giống mẫu */
+  background-image:
+    linear-gradient(135deg, #e9e7e1 6px, transparent 0),
+    linear-gradient(225deg, #e9e7e1 6px, transparent 0);
+  background-position: top left;
+  background-repeat: repeat-x;
+  background-size: 12px 12px;
+  padding-top: 12px;
+}
+.card-title {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  padding: 10px 14px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card img {
+  width: 75%;
+  max-width: 260px;
+  display: block;
+  margin: 0 auto;
+}
+.votes {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 34px;
+  background: #e8552f;
+  color: #fff;
+  padding: 4px 10px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.votes span {
+  display: block;
+  font-size: 16px;
+  font-weight: bold;
+}
+.details {
+  display: block;
+  background: #1d1d1b;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 9px;
+  margin-top: 25px;
+}
+.details:hover {
+  background: #e8552f;
+}
+
+/* ===== iPhone ngang & iPad dọc (>= 568px): 2 cột, menu ngang có HOME ===== */
+@media (min-width: 568px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .nav {
+    flex-direction: row;
+    gap: 14px;
+    align-items: center;
+    border-top: 1px solid #999;
+    border-bottom: 1px solid #999;
+    padding: 10px 14px;
+  }
+  .nav a:first-child,
+  .sep {
+    display: inline;
+  } /* hiện lại HOME và | */
+  .sep {
+    color: #999;
+  }
+}
+
+/* ===== iPad ngang & Desktop (>= 992px): 3 cột ===== */
+@media (min-width: 992px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .content {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .header {
+    max-width: 960px;
+    margin: 0 auto;
+    gap: 60px;
+  }
+}
+img {
+  image-rendering: crisp-edges;
+  image-rendering: pixelated; /* Dành cho ảnh dạng pixel, icon nhỏ */
+}

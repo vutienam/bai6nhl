@@ -1,0 +1,207 @@
+/* ===== Bài 1: CSS trang đăng ký thành viên ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  background: #fff;
+  color: #333;
+}
+a {
+  text-decoration: none;
+}
+
+/* Thanh menu trên cùng */
+.topbar {
+  background: #7ab648; /* màu xanh lá giống mẫu */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 15px;
+}
+.menu a {
+  color: #fff;
+  font-weight: bold;
+  margin-right: 25px;
+  font-size: 13px;
+}
+.menu a:hover {
+  text-decoration: underline;
+}
+.search input {
+  padding: 4px 6px;
+  width: 200px;
+  border: 1px solid #ccc;
+}
+.search button {
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+/* Bố cục 3 cột */
+.container {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.left {
+  width: 210px;
+  flex-shrink: 0;
+}
+.right {
+  width: 210px;
+  flex-shrink: 0;
+}
+.center {
+  flex: 1;
+}
+
+/* Hộp ở 2 cột bên */
+.box {
+  border: 1px solid #2e6da4;
+  margin-bottom: 12px;
+}
+.box h3 {
+  background: #2e6da4;
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+  padding: 6px;
+}
+.box ul {
+  list-style: none;
+  padding: 8px 12px;
+}
+.box ul li {
+  padding: 4px 0;
+}
+.box ul li a {
+  color: #2e6da4;
+}
+.box ul li a:hover {
+  color: #e8590c;
+}
+.box ul li::before {
+  content: "• ";
+  color: #2e6da4;
+}
+.books li {
+  font-size: 12px;
+}
+.full {
+  width: 90%;
+  margin: 10px 5%;
+  padding: 4px;
+}
+.stat {
+  padding: 4px 10px;
+  color: #c00;
+  font-weight: bold;
+  font-size: 12px;
+}
+.stat.online {
+  color: #060;
+}
+
+/* Form đăng ký ở giữa */
+.form-title {
+  background: #2e86c1;
+  color: #fff;
+  text-align: center;
+  padding: 8px;
+  font-size: 15px;
+}
+#frmDangKy {
+  background: #d6eaf8; /* nền xanh nhạt giống mẫu */
+  border: 1px dashed #2e86c1;
+  padding: 20px 30px;
+}
+fieldset {
+  border: 1px solid #5dade2;
+  margin-bottom: 20px;
+  padding: 15px;
+}
+legend {
+  color: #1a5276;
+  font-weight: bold;
+  padding: 0 6px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.row > label:first-child {
+  width: 130px;
+}
+.row input[type="text"],
+.row input[type="password"],
+.row textarea {
+  width: 280px;
+  padding: 4px;
+  border: 1px solid #aaa;
+}
+.row select {
+  padding: 4px;
+  margin-right: 6px;
+}
+.nam {
+  width: 80px !important;
+}
+.radio {
+  margin-right: 20px;
+}
+.buttons {
+  text-align: center;
+}
+.btn {
+  background: #2e86c1;
+  color: #fff;
+  border: none;
+  padding: 7px 20px;
+  margin: 0 8px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.btn-gray {
+  background: #5d6d7e;
+}
+.btn:hover {
+  opacity: 0.85;
+}
+
+/* Báo lỗi */
+input.error,
+textarea.error {
+  border: 1px solid red !important;
+  background: #fdecea;
+}
+
+.books li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 5px 0;
+  font-size: 12px;
+}
+
+.books li img {
+  width: 45px;
+  height: 60px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Xóa bullet point mặc định cho books */
+.books li::before {
+  content: none;
+}
+img {
+  image-rendering: crisp-edges;
+  image-rendering: pixelated; /* Dành cho ảnh dạng pixel, icon nhỏ */
+}

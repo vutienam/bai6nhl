@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Quản lý hành chính</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="banner">
+  <img src="images/logo.svg" alt="Logo" class="logo">
+  <div class="banner-text">
+    <!-- a) Khung chạy lên xuống tự động (animation trong style.css) -->
+    <div class="bomon">BỘ MÔN CÔNG NGHỆ THÔNG TIN</div>
+    <!-- a) Chữ đổi màu xanh -> cam -> hồng -->
+    <div class="qlhc">QUẢN LÝ HÀNH CHÍNH</div>
+  </div>
+</header>
+
+<main class="login-wrap">
+  <h3>Login</h3>
+  <form id="frmLogin">
+    <div class="lrow">
+      <label for="email">Email</label>
+      <input type="text" id="email" placeholder="Enter Your Email">
+    </div>
+    <div class="lrow">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter Your Password">
+    </div>
+    <div class="lrow lrow-btn">
+      <button type="submit" class="btn-login">Login</button>
+    </div>
+  </form>
+</main>
+
+<footer class="footer">Copyright @2022</footer>
+
+<script>
+// b) Kiểm tra dữ liệu khi click Login
+document.getElementById("frmLogin").onsubmit = function (e) {
+  e.preventDefault();                      // chặn submit mặc định
+  var email = document.getElementById("email").value.trim();
+  var pass  = document.getElementById("password").value.trim();
+  var reEmail = /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/;   // định dạng email thông thường
+
+  if (email === "" || pass === "") {
+    alert("Email và Password không được để trống!");
+    return;
+  }
+  if (!reEmail.test(email)) {
+    alert("Email không hợp lệ! Ví dụ hợp lệ: ten@example.com");
+    return;
+  }
+  // Hợp lệ -> chuyển sang trang home.html
+  window.location.href = "home.html";
+};
+</script>
+</body>
+</html>

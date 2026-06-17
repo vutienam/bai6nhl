@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tạo phiếu nghỉ - Quản lý hành chính</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="banner">
+  <img src="images/logo.svg" alt="Logo" class="logo">
+  <div class="banner-text">
+    <div class="bomon">BỘ MÔN CÔNG NGHỆ THÔNG TIN</div>
+    <div class="qlhc">QUẢN LÝ HÀNH CHÍNH</div>
+  </div>
+  <img src="images/badge.svg" alt="Badge" class="badge">
+</header>
+
+<nav class="mainmenu">
+  <b>IT</b>
+  <a href="home.html">Trang chủ</a>
+  <a href="#">Phòng ban</a>
+  <a href="#">Chức vụ</a>
+  <a href="#">Nhân viên</a>
+  <a href="#">Ngày phép</a>
+  <a href="#">Phiếu nghỉ</a>
+  <a href="login.html">Thoát</a>
+</nav>
+
+<main class="form-phieu">
+  <h3>TẠO MỚI PHIẾU</h3>
+
+  <form id="frmPhieu">
+    <div class="prow">
+      <label for="tenNV">Tên Nhân viên</label>
+      <input type="text" id="tenNV" value="Pi">
+    </div>
+    <div class="prow">
+      <label for="phongBan">Phòng ban</label>
+      <select id="phongBan">
+        <option>IT</option><option>Kế toán</option><option>Nhân sự</option><option>Kinh doanh</option>
+      </select>
+    </div>
+    <div class="prow">
+      <label for="tongNgay">Tổng số ngày</label>
+      <input type="number" id="tongNgay" value="1" min="1">
+    </div>
+    <div class="prow">
+      <label for="tuNgay">Từ ngày</label>
+      <input type="date" id="tuNgay">
+    </div>
+    <div class="prow">
+      <label for="denNgay">Đến ngày</label>
+      <input type="date" id="denNgay">
+    </div>
+    <div class="prow">
+      <label for="ghiChu">Ghi chú</label>
+      <textarea id="ghiChu" rows="3">On Vacation</textarea>
+    </div>
+    <button type="submit" class="btn-gui">Gửi</button>
+  </form>
+
+  <!-- Bảng hiển thị các phiếu đã gửi -->
+  <table class="data" id="tblPhieu">
+    <thead>
+      <tr>
+        <th>#</th><th>Tên Nhân viên</th><th>Phòng ban</th>
+        <th>Số ngày nghỉ</th><th>Từ ngày</th><th>Đến ngày</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Dòng dữ liệu mẫu ban đầu -->
+      <tr><td>1</td><td>Long Hoang</td><td>IT</td><td>2</td><td>2022-04-14</td><td>2022-04-15</td></tr>
+    </tbody>
+  </table>
+</main>
+
+<footer class="footer">Copyright @2022</footer>
+
+<script>
+// ===== Xử lý nút "Gửi" bằng JavaScript =====
+document.getElementById("frmPhieu").onsubmit = function (e) {
+  e.preventDefault();   // không reload trang
+
+  var ten   = document.getElementById("tenNV").value.trim();
+  var pban  = document.getElementById("phongBan").value;
+  var ngay  = document.getElementById("tongNgay").value;
+  var tu    = document.getElementById("tuNgay").value;
+  var den   = document.getElementById("denNgay").value;
+
+  // Kiểm tra nhập đầy đủ thông tin
+  if (ten === "" || ngay === "" || tu === "" || den === "") {
+    alert("Vui lòng nhập đầy đủ thông tin!");
+    return;
+  }
+  if (den < tu) {
+    alert("'Đến ngày' phải sau hoặc bằng 'Từ ngày'!");
+    return;
+  }
+
+  // Thêm 1 dòng mới vào bảng bên dưới
+  var tbody = document.querySelector("#tblPhieu tbody");
+  var stt = tbody.rows.length + 1;
+  var tr = document.createElement("tr");
+  tr.innerHTML = "<td>" + stt + "</td><td>" + ten + "</td><td>" + pban +
+                 "</td><td>" + ngay + "</td><td>" + tu + "</td><td>" + den + "</td>";
+  tbody.appendChild(tr);
+
+  this.reset();   // xóa form sau khi gửi
+};
+</script>
+</body>
+</html>

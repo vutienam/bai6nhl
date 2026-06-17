@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 5 - Bảng số nguyên ngẫu nhiên</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>BẢNG SỐ NGUYÊN NGẪU NHIÊN A(m x n)</h1>
+
+<div class="controls">
+  <label>Số dòng m: <input type="number" id="m" value="5" min="1" max="20"></label>
+  <label>Số cột n: <input type="number" id="n" value="4" min="1" max="20"></label>
+  <!-- a) Cho phép người dùng chọn màu cần tô -->
+  <label>Chọn màu tô: <input type="color" id="mau" value="#fce5a8"></label>
+  <button onclick="taoBang()">Tạo bảng</button>
+</div>
+
+<div class="controls">
+  <button onclick="cauA()">Câu b: Ẩn số nguyên tố</button>
+  <button onclick="cauB()">Câu c: Ẩn phần tử không nằm trên biên</button>
+  <button onclick="cauC()">Câu d: Ẩn ô có (dòng + cột) chẵn</button>
+  <button onclick="taoBang()">Reset bảng</button>
+</div>
+
+<div id="ketqua"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
